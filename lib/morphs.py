@@ -159,7 +159,7 @@ class MorphPack:
         part_pos = 0
         for name, i in zip(names, z["cnt"]):
             if i >= 0:
-                pos2 = part_pos + i
+                pos2 = part_pos + int(i)
                 item = (idx[part_pos:pos2], delta[part_pos:pos2])
                 part_pos = pos2
             else:
@@ -329,13 +329,15 @@ class MorphImporter:
 
     def _create_morph_sk(self, prefix, morph):
         if morph is Separator:
-            self.obj.shape_key_add(name=f"---- sep-{self._counter_lev}-{self._counter_cnt} ----", from_mix=False)
+            sk = self.obj.shape_key_add(name=f"---- sep-{self._counter_lev}-{self._counter_cnt} ----", from_mix=False)
+            sk.value = 0
             self._counter_cnt += 1
             return None
 
         sk = self.obj.shape_key_add(name=prefix + morph.name, from_mix=False)
         sk.slider_min = morph.min
         sk.slider_max = morph.max
+        sk.value = 0
         return sk
 
     def _import_to_sk(self, morph: MinMaxMorphData, level, *names):

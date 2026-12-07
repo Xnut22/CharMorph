@@ -57,12 +57,8 @@ def _import_moprhs(wm, obj, char):
         progress.enter_substeps(steps, "Importing shape keys...")
         if ui.import_morphs:
             importer.import_morphs(progress)
-            # ??? without extra empty step, progress resets to 0% after loadging morphs. TODO: investigate
-            progress.step()
-            progress.step("Morphs imported")
         if ui.import_expressions:
             importer.import_expressions(progress)
-            progress.step("Expressions imported")
         progress.leave_substeps("Shape keys done")
 
     return storage
@@ -196,14 +192,14 @@ class UIProps:
         name="Use Z cursor rotation", default=True,
         description="Take 3D cursor Z rotation into account when creating the character")
     use_sk: bpy.props.BoolProperty(
-        name="Use shape keys for morphing", default=False,
+        name="Use shape keys for morphing", default=True,
         description="Use shape keys during morphing"
                     "(should be on if you plan to resume morphing later, maybe with other versions of CharMorph)")
     import_morphs: bpy.props.BoolProperty(
-        name="Import morphing shape keys", default=False,
+        name="Import morphing shape keys", default=True,
         description="Import and morph character using shape keys")
     import_expressions: bpy.props.BoolProperty(
-        name="Import expression shape keys", default=False,
+        name="Import expression shape keys", default=True,
         description="Import and morph character using shape keys")
     alt_topo: bpy.props.EnumProperty(
         name="Alt topo",

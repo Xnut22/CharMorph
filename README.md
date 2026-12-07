@@ -10,6 +10,11 @@ It is planned that CharMorph won't be limited to humanoids. Animals and other cr
 
 ## Options:
 
+* **Shape keys:** Morph and expression shape keys are imported by default,
+  preserving the character sliders and allowing editing in Blender. This can
+  use substantially more memory; disable the shape-key options before import
+  to use external morph data instead.
+
 * **Use local materials:**
 
   Make a copy of local materials instead of importing them every time.
@@ -48,10 +53,21 @@ git submodule update
 
 ## Installation manual
 
-* Download the latest `charmorph.zip` package from the [releases page](https://github.com/Upliner/CharMorph/releases/latest) (not the source code file but the release package).   
-* In Blender go to Edit->Preferences->Addons, click "Install..." and select the downloaded zip package.
+* Download `dist/CharMorph-Blender-5.3.zip` from this repository. This package
+  contains the add-on only, not the character library.
+* If updating an existing installation, back up its `CharMorph/data` folder
+  before replacing the add-on. In Blender 5.3, use **Edit > Preferences > Get
+  Extensions > Install from Disk**, and select the ZIP.
+* Restore the library into the installed add-on's `CharMorph/data` folder. For
+  a new installation, obtain the
+  [CharMorph database](https://github.com/Upliner/CharMorph-db) including its
+  nested submodules (for example with `git clone --recursive`) and place its
+  contents in that folder. Restart Blender after adding the data.
 
-**NOTE:** If the zip file is smaller than 10MB, it means the file contains the addon only, without the character library. If that's the case, you can download it from [here](http://github.com/Upliner/CharMorph-db/) and extract it to the CharMorph data directory, which should be located in `%appdata%\Blender Foundation\Blender\<VersionNumber>\scripts\addons\CharMorph\data` on Windows
+The sample `examples/Antonia-test.blend` was created with CharMorph. Its
+Antonia Polygon character and morphs are by Olaf Delgado-Friedrichs and
+contributors, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/);
+see `examples/Antonia-license.txt`.
 
 ## Links
 
